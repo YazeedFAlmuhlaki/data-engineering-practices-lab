@@ -8,9 +8,17 @@ jobs:
 
     steps: 
       - run: echo "hello from github"
-      - run: pwd 
+
+
+      - run: echo "runner files before checkout"
+      - run: ls -la
+
+      - uses: actions/checkout@v7
+
+      - run: echo "runner files after checkout"
       - run: ls -la 
-      - run: whoami 
+      - run: git status
+
 
 
       
