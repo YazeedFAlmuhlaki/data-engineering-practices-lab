@@ -1,0 +1,16 @@
+name: my first workflow 
+
+on : push 
+
+jobs: 
+  experiment: 
+    runs-on: ubuntu-latest 
+
+    steps: 
+      - run: echo "hello from github"
+      - run: pwd 
+      - run: ls -la 
+      - run: whoami 
+
+
+      
