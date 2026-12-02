@@ -17,4 +17,9 @@ def test_zero_quantity():
 def test_negtive_quantity(): 
     with pytest.raises(ValueError): 
         calculate_total(100, -3)
+
+
+def test_negative_price():
+    with pytest.raises(ValueError):
+        calculate_total(-100, 3)
         
