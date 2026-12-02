@@ -1,24 +1,17 @@
 name: my first workflow 
 
-on : push 
+on: push
 
 jobs: 
-  experiment: 
-    runs-on: ubuntu-latest 
+  run_pytest: 
+     runs-on: ubuntu-latest
 
-    steps: 
-      - run: echo "hello from github"
-
-
-      - run: echo "runner files before checkout"
-      - run: ls -la
-
+     steps: 
       - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v9 
 
-      - run: echo "runner files after checkout"
+      - run: uv --version 
       - run: ls -la 
-      - run: git status
-
-
-
-      
+      - run: uv sync --locked 
+      - run: ls -la 
+      - run: uv pip list 
